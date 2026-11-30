@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba0fecb6faae14f4db37160644a0b935, type: 3}
+  m_Name: GemBlue
+  m_EditorClassIdentifier: 
+  ItemID: '@Gemma'
+  ItemName: GemBlue
+  ItemDescription: Increase the force for Jump. Essential and whitout it can't to
+    throught other siide. Slider Color Blue now is active into your UI
+  ItemIcon: {fileID: 21300000, guid: fdee0c43510739e42889256d2bbceac7, type: 3}
+  CanStack: 1
+  MaxStackAmount: 10
+  ItemPrefab: {fileID: 4578140747975287114, guid: c8d8f89d2b5a3e541b63b685fe2271de, type: 3}
