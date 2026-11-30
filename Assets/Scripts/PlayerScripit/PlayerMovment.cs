@@ -22,7 +22,7 @@ public class PlayerMovment : MonoBehaviour
     [SerializeField] private float rotSpeed;
     [Header("Stamina")]
     [SerializeField] private float staminaUsage;
-    [SerializeField] private float staminaUsageJump=5;
+    [SerializeField] private float staminaUsageJump = 5;
     [SerializeField] public float staminaUsageSphere = 10;
     [SerializeField] private float manaUsage;
     [Header("Ground Settings")]
@@ -41,21 +41,21 @@ public class PlayerMovment : MonoBehaviour
     public Transform Pivotbullet;
     [SerializeField] private float bulletForce;
     [Header("TrapFloor")]
-    public GameObject floor008, floor0015, floor022, floor023,floor009, floor016;
+    public GameObject floor008, floor0015, floor022, floor023, floor009, floor016;
     public FloorNoMesh _meshFloor;
-  [Header("Bool Player")]  
+    [Header("Bool Player")]
     public bool _canMove = true;
     public bool _control = true;
     public bool _canRotate = true;
     public bool _canAttack = true;
     public bool _canSpawn = true;
     public bool _downUp = false;
-    public bool _newRot=false;
-    public bool pointAttackSphere=true;
+    public bool _newRot = false;
+    public bool pointAttackSphere = true;
     private bool _isGrounded;
 
     [Header("Canvas")]
-    public CanvasGroup manaFinisehd, levelOne, notifyGenerator,_gameOver;
+    public CanvasGroup manaFinisehd, levelOne, notifyGenerator, _gameOver;
     [Space]
     [Header("Component")]
     public CharacterController cc;
@@ -80,7 +80,7 @@ public class PlayerMovment : MonoBehaviour
     public GameManager gameManager;
     public UIMainMenu mainMenu;
     [Header("Audio")]
-    public AudioSource Soundgameplay, soundSphere,jumpSound,run;
+    public AudioSource Soundgameplay, soundSphere, jumpSound, run;
     public Component component;
 
 
@@ -99,15 +99,15 @@ public class PlayerMovment : MonoBehaviour
         }
 
         cc = GetComponent<CharacterController>();
-        _anim=GetComponent<Animator>();
-        _stats = GetComponent <PlayerStas>();
+        _anim = GetComponent<Animator>();
+        _stats = GetComponent<PlayerStas>();
         floor008.GetComponent<MeshCollider>();
         floor0015.GetComponent<MeshCollider>();
         floor022.GetComponent<MeshCollider>();
         floor023.GetComponent<MeshCollider>();
         floor009.GetComponent<MeshCollider>();
         floor016.GetComponent<MeshCollider>();
-      
+
 
         Cursor.lockState = CursorLockMode.Locked;
         spherePrefab.SetActive(false);
@@ -134,7 +134,7 @@ public class PlayerMovment : MonoBehaviour
         TrigTrap009();
         TrigTrap016();
         ActiveGenerator();
-      
+
 
 
         // RemoveStamina();
@@ -151,21 +151,21 @@ public class PlayerMovment : MonoBehaviour
                 StartCoroutine(GameOver());
                 mainMenu.GameOv();
             }
-                
-          
-            
+
+
+
         }
     }
     public void ControlCheckGround(bool value)
     {
         _control = value;
     }
-   /* private void FixedUpdate()
-    {
-        if(_control)
-        CheckGround();
-        Debug.Log(_control);
-    }*/
+    /* private void FixedUpdate()
+     {
+         if(_control)
+         CheckGround();
+         Debug.Log(_control);
+     }*/
     public void EnableMovement(bool value)
     {
         _canMove = value;
@@ -181,7 +181,7 @@ public class PlayerMovment : MonoBehaviour
     }
     public void EnableAttack(bool value)
     {
-        
+
         _canAttack = value;
     }
     public void EnableSpwanerSphere(bool value)
@@ -193,7 +193,7 @@ public class PlayerMovment : MonoBehaviour
     public void newRot(bool value)
     {
 
-    
+
         _newRot = value;
     }
 
@@ -207,7 +207,7 @@ public class PlayerMovment : MonoBehaviour
 
         if (!_canMove)
         {
-            
+
             motion.x = 0;
             motion.z = 0;
 
@@ -228,7 +228,7 @@ public class PlayerMovment : MonoBehaviour
         {
             //Running
             dir *= runSpeed;
-            
+
             _anim.SetFloat("Horizontal", Mathf.Lerp(h, hori * 2, 0.5f));
             _anim.SetFloat("Vertical", Mathf.Lerp(v, vert * 2, 0.5f));
             // _light.intensity = 1;
@@ -255,7 +255,7 @@ public class PlayerMovment : MonoBehaviour
 
             _anim.SetFloat("Horizontal", Mathf.Lerp(h, hori, 0.5f));
             _anim.SetFloat("Vertical", Mathf.Lerp(v, vert, 0.5f));
-          // _light.intensity = 0;
+            // _light.intensity = 0;
         }
         motion.x = dir.x;
         motion.z = dir.z;
@@ -287,16 +287,16 @@ public class PlayerMovment : MonoBehaviour
     {
         if (cc.isGrounded)
             _anim.SetBool("IsJumping", false);
-            //_anim.SetBool("IsLanding", false);
-           
-        
+        //_anim.SetBool("IsLanding", false);
+
+
 
         if (!_canMove)
             return;
 
         if (cc.isGrounded && _jumpIA.action.ReadValue<float>() > 0)
         {
-            
+
             //verticalVelocity = jumpForce;
             _anim.SetBool("IsJumping", true);
             UsageManaGem();
@@ -305,7 +305,7 @@ public class PlayerMovment : MonoBehaviour
 
 
     }
-     public void ApplyJump()
+    public void ApplyJump()
     {
         verticalVelocity = jumpForce;
         var eco = component.GetComponent<AudioReverbZone>();
@@ -313,8 +313,8 @@ public class PlayerMovment : MonoBehaviour
         jumpSound.PlayDelayed(0.5f);
     }
 
-   
-  
+
+
     public void CheckGround()
     {
         //  Ray ray = new Ray(transform.position + Vector3.up * _groundRayOffset, Vector3.down);
@@ -324,7 +324,7 @@ public class PlayerMovment : MonoBehaviour
         Ray ray = new Ray(transform.position + Vector3.up * _groundRayOffset, Vector3.down);
         _isGrounded = Physics.SphereCast(ray, cc.radius, _groundDistance + _groundRayOffset, _groundMask);
         // _isGrounded = Physics.Raycast(ray, _groundDistance + _groundRayOffset);
-        Debug.DrawLine(transform.position + Vector3.up * _groundRayOffset, transform.position + Vector3.up* _groundRayOffset + Vector3.down *
+        Debug.DrawLine(transform.position + Vector3.up * _groundRayOffset, transform.position + Vector3.up * _groundRayOffset + Vector3.down *
            (_groundDistance + _groundRayOffset), Color.red);
     }
 
@@ -339,33 +339,33 @@ public class PlayerMovment : MonoBehaviour
     }
 
     private void Attack()
-    { 
+    {
         if (_attackIA.action.ReadValue<float>() > 0 && _stats.CurrentStamina > 0)
         {
             pointAttackSphere = true;
-          
+
             _anim.SetBool("Attack", true);
             spherePrefab.SetActive(true);
-            
+
             _stats.RemoveStamina(staminaUsageSphere * Time.deltaTime);
             _canMove = false;
-           
+
 
         }
 
         else
-		{
+        {
             pointAttackSphere = false;
-            
+
             _canMove = true;
             _anim.SetBool("Attack", false);
         }
-        
-		
+
+
     }
 
     public void SpwanSphere()
-	{
+    {
         if (_canSpawn)
         {
             GameObject bullet = Instantiate(spherePrefab, transform.position, Pivotbullet.rotation);
@@ -383,7 +383,7 @@ public class PlayerMovment : MonoBehaviour
         }
         else
             staminaUsageSphere = 0;
-            return;
+        return;
 
     }
     /*
@@ -461,30 +461,30 @@ public class PlayerMovment : MonoBehaviour
     #endregion
     private void TrigTrap008()
     {
-        var coll=floor008.GetComponent<MeshCollider>();
+        var coll = floor008.GetComponent<MeshCollider>();
 
         if (_trigtrap.animStart == true)
         {
-            
+
             if (coll.enabled == false)
             {
-               
-                
+
+
                 if (_trigtrap.exitTrap == false)
                 {
-                   
-                    
+
+
                     _anim.SetBool("DownV", true);
                     _canMove = false;
                     if (_canMove == false)
                     {
-                       
+
                         // soundTrap.Play();
                         // StartCoroutine(TimeTrap());
                         StartCoroutine(TimeRunning());
-                        
+
                     }
-                 
+
 
                 }
 
@@ -492,17 +492,17 @@ public class PlayerMovment : MonoBehaviour
         }
         else
             return;
-       
+
     }
     private void TrigTrap0015()
     {
         var coll = floor0015.GetComponent<MeshCollider>();
-       
+
         if (_trigtrap.animStart == true)
         {
             if (coll.enabled == false)
             {
-                
+
                 if (_trigtrap.exitTrap == false)
                 {
                     _anim.SetBool("DownV", true);
@@ -511,12 +511,12 @@ public class PlayerMovment : MonoBehaviour
 
             }
         }
-       
+
     }
     private void TrigTrap022()
     {
         var coll = floor022.GetComponent<MeshCollider>();
-        
+
         if (_trigtrap.animStart == true)
         {
             if (coll.enabled == false)
@@ -528,9 +528,9 @@ public class PlayerMovment : MonoBehaviour
                 }
 
             }
-            
+
         }
-        
+
     }
     private void TrigTrap023()
     {
@@ -547,7 +547,7 @@ public class PlayerMovment : MonoBehaviour
 
             }
         }
-      
+
     }
     private void TrigTrap009()
     {
@@ -563,7 +563,7 @@ public class PlayerMovment : MonoBehaviour
                 }
             }
         }
-       
+
     }
     private void TrigTrap016()
     {
@@ -582,20 +582,20 @@ public class PlayerMovment : MonoBehaviour
         }
 
     }
-    
+
     private void UsageManaGem()
     {
-       if( _jumpIA.action.ReadValue<float>() > 0 &&_stats.CurrentStamina > 0 && manaGem.takeManaGem == true)
+        if (_jumpIA.action.ReadValue<float>() > 0 && _stats.CurrentStamina > 0 && manaGem.takeManaGem == true)
         {
             var eco = component.GetComponent<AudioReverbZone>();
             eco.enabled = true;
 
             _stats.RemoveStamina(staminaUsageJump * Time.deltaTime);
             _stats.RemoveMana(manaUsage * Time.deltaTime);
-            if ( manaGem.amountGem == 1)
+            if (manaGem.amountGem == 1)
             {
                 jumpForce = 25;
-               
+
                 if (_stats.CurrentMana <= 0)
                 {
                     jumpForce = 10;
@@ -610,11 +610,11 @@ public class PlayerMovment : MonoBehaviour
                 }
 
             }
-            else if ( manaGem.amountGem > 1)
+            else if (manaGem.amountGem > 1)
             {
-                
+
                 jumpForce = 25;
-             
+
                 if (_stats.CurrentMana <= 0)
                 {
                     jumpForce = 10;
@@ -625,7 +625,7 @@ public class PlayerMovment : MonoBehaviour
                     eco.enabled = false;
                 }
             }
-       }           
+        }
     }
     private IEnumerator TimeManaFinisehd()
     {
@@ -644,28 +644,28 @@ public class PlayerMovment : MonoBehaviour
     }
     private void ActiveGenerator()
     {
-       
+
         if (generator.elevator == true)
         {
             _downUp = false;
 
-            
+
             test.rotation = Quaternion.Euler(a, b, c);
             //distanceGenerator = Vector3.Distance(new Vector3(0, 0, transform.position.z), new Vector3(transform.position.x, 0, 0));
             distanceGenerator = Vector3.Distance(transform.position, generatorTrasform.position);
             if (transform.rotation == test.rotation)
             {
-               
-               // StartCoroutine(TimeNotifyGenerator());
+
+                // StartCoroutine(TimeNotifyGenerator());
                 _newRot = true;
                 if (distanceGenerator < 0.565)
                 {
-                    
+
                     notifyGenerator.alpha = 1;
                     StartCoroutine(TimeNotifyGenerator());
                     Debug.Log(distanceGenerator);
                     _canMove = false;
-                  //  StartCoroutine(TimeEnableMovment());
+                    //  StartCoroutine(TimeEnableMovment());
                     if (_activeGen.action.ReadValue<float>() > 0)
                     {
                         _anim.SetTrigger("Generator");
@@ -714,7 +714,7 @@ public class PlayerMovment : MonoBehaviour
 
         yield return new WaitForSeconds(1f);
         NanActiveGen();
-        
+
 
     }
 
@@ -722,7 +722,7 @@ public class PlayerMovment : MonoBehaviour
     {
 
         yield return new WaitForSeconds(7f);
-        
+
         _canMove = true;
 
     }
@@ -741,16 +741,16 @@ public class PlayerMovment : MonoBehaviour
         _anim.SetTrigger("Generator");
 
     }
-   
+
     private IEnumerator GameOver()
     {
 
         yield return new WaitForSeconds(2f);
-        _gameOver.alpha=1;
+        _gameOver.alpha = 1;
 
 
     }
-   
+
 
     private IEnumerator TimeRunning()
     {
@@ -761,7 +761,7 @@ public class PlayerMovment : MonoBehaviour
 
     }
 
-    
+
 
     /* private void RemoveStamina() // se cammina opzione non messa;
 	{
